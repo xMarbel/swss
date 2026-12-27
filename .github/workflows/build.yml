@@ -13,9 +13,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
         with:
           gradle-version: '9.9.4'
-      - name: uloz pliki
-        run: |
-          mkdir -p src/client/java/com/example/mixin src/client/resources src/main/resources
-          cp SignSwapClient.java src/client/java/com/example/
-          cp TooltipMixin.java src/client/java/com/example/mixin/
-          echo '{"required":true,"package":"com.example.mixin","compatibilityLevel":"JAVA_21","client":["
+      - run: unzip -o caly-mod.zip
+      - run: gradle build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Artifacts
+          path: build/libs/
+          
